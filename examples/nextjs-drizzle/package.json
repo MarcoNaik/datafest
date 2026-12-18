@@ -1,0 +1,31 @@
+{
+  "name": "datafest-nextjs-drizzle-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@datafest/adapter-drizzle": "^0.1.0",
+    "@datafest/core": "^0.1.0",
+    "@datafest/engine": "^0.1.0",
+    "@datafest/mcp": "^0.1.0",
+    "@datafest/sdk": "^0.1.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "16.2.9",
+    "pg": "^8.23.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9.3"
+  }
+}
