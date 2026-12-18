@@ -212,9 +212,9 @@ export function DataFestLogoMark({ size = 19 }: { size?: number }) {
       viewBox="0 0 21 19"
       fill="none"
     >
-      <rect x="0" y="4.75" width="5" height="14.25" rx="2" fill="#f0c3b3" />
-      <rect x="8" y="0" width="5" height="19" rx="2" fill="#e78468" />
-      <rect x="16" y="7.6" width="5" height="11.4" rx="2" fill="#f0c3b3" />
+      <rect x="0" y="9.7" width="5" height="9.3" rx="2.5" fill="#e78468" />
+      <rect x="8" y="4.9" width="5" height="14.1" rx="2.5" fill="#f0c3b3" />
+      <rect x="16" y="0" width="5" height="19" rx="2.5" fill="#e78468" />
     </svg>
   );
 }

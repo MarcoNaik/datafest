@@ -41,26 +41,6 @@
   font-weight: 800;
   gap: 10px;
 }
-.analyticsNav > a span {
-  display: flex;
-  gap: 3px;
-  align-items: end;
-  height: 19px;
-}
-.analyticsNav i {
-  display: block;
-  width: 5px;
-  border-radius: 2px;
-  height: 75%;
-  background: #f0c3b3;
-}
-.analyticsNav i:nth-child(2) {
-  height: 100%;
-  background: #e78468;
-}
-.analyticsNav i:last-child {
-  height: 60%;
-}
 .analyticsNav nav {
   display: flex;
   gap: 20px;
@@ -1390,13 +1370,6 @@ select.notesControl {
     font-size: 18px;
     gap: 6px;
   }
-  .analyticsNav > a span {
-    height: 17px;
-    gap: 2px;
-  }
-  .analyticsNav i {
-    width: 4px;
-  }
   .overview,
   .crawlers,
   .unavailable {
@@ -1894,7 +1867,8 @@ select.notesControl {
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: #ed5b2d;
+  background: #1c1c1c;
+  border: 1px solid light-dark(#e2dfdc, #343434);
   color: white;
   font-family: Arial, sans-serif;
   font-size: 12px;
