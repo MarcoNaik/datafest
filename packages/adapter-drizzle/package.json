@@ -1,0 +1,32 @@
+{
+  "name": "@datafest/adapter-drizzle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PostgreSQL Drizzle ORM schema, analytics store, and host user bridge for embedded DataFest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/adapter-drizzle"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./store": "./src/store.ts",
+    "./user-bridge": "./src/userBridge.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  },
+  "dependencies": {
+    "@datafest/core": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/pg": "^8.23.1"
+  }
+}

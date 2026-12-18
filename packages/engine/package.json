@@ -1,0 +1,31 @@
+{
+  "name": "@datafest/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runtime-agnostic DataFest analytics HTTP router, payment webhooks, FX conversion, alerts, and importers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/engine"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./router": "./src/router.ts",
+    "./payments": "./src/payments.ts",
+    "./crypto": "./src/crypto.ts",
+    "./fx": "./src/fx.ts",
+    "./connectors": "./src/connectors.ts",
+    "./importer": "./src/importer.ts",
+    "./seeder": "./src/seeder.ts",
+    "./alerts": "./src/alerts.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  },
+  "dependencies": {
+    "@datafest/core": "workspace:*"
+  }
+}

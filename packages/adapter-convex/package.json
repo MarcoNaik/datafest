@@ -1,0 +1,46 @@
+{
+  "name": "@datafest/adapter-convex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Convex database schema, reactive functions, HTTP actions, and user bridge for embedded DataFest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/adapter-convex"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./store": "./src/store.ts",
+    "./user-bridge": "./src/userBridge.ts",
+    "./functions": "./src/functions.ts",
+    "./node": "./src/node.ts",
+    "./http": "./src/http.ts",
+    "./react": "./src/react.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  },
+  "dependencies": {
+    "@datafest/core": "workspace:*",
+    "@datafest/engine": "workspace:*"
+  },
+  "peerDependencies": {
+    "convex": "^1.43.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/node": "^26.6.12",
+    "convex": "^1.43.0",
+    "convex-test": "^0.0.76"
+  }
+}

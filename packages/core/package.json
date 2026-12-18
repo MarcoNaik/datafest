@@ -1,0 +1,30 @@
+{
+  "name": "@datafest/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared types, validation contracts, calendar math, currency helpers, and adapter seams for DataFest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/core"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./seams": "./src/seams.ts",
+    "./currency": "./src/currency.ts",
+    "./calendar": "./src/calendar.ts",
+    "./contracts": "./src/contracts.ts",
+    "./channels": "./src/channels.ts",
+    "./crawler": "./src/crawler.ts",
+    "./funnels": "./src/funnels.ts",
+    "./geo": "./src/geo.ts",
+    "./colors": "./src/colors.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  }
+}
