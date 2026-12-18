@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose a new feature, storage adapter, connector, or SDK capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Dashboard UI
+        - Tracker SDK
+        - REST API & Webhooks
+        - MCP Server & OAuth
+        - Storage Adapters (SQL / Drizzle / Convex)
+        - CLI & Importers
+        - Documentation & Examples
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: Describe the workflow or limitation this change solves.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Outline the API, schema, or UI behavior you expect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Note workarounds or other approaches you evaluated.

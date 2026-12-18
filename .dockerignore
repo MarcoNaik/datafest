@@ -1,0 +1,13 @@
+**/node_modules
+.next
+**/.next
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/.datafest
+**/.env
+**/.env.*
+!**/.env.example
+.git
+tmp

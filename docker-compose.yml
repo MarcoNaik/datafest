@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-datafest}
+    volumes:
+      - datafest_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-datafest}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  datafest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${DATAFEST_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DATAFEST_STORAGE_MODE: "postgres"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-datafest}"
+      DATAFEST_ENCRYPTION_KEYS: ${DATAFEST_ENCRYPTION_KEYS:-}
+      DATAFEST_SESSION_SECRET: ${DATAFEST_SESSION_SECRET:-}
+      DATAFEST_COOKIELESS_SALT: ${DATAFEST_COOKIELESS_SALT:-}
+      DATAFEST_FX_API_URL: ${DATAFEST_FX_API_URL:-}
+      DATAFEST_PUBLIC_URL: ${DATAFEST_PUBLIC_URL:-http://localhost:3000}
+      DATAFEST_DEFAULT_TIMEZONE: ${DATAFEST_DEFAULT_TIMEZONE:-UTC}
+      DATAFEST_DEFAULT_CURRENCY: ${DATAFEST_DEFAULT_CURRENCY:-USD}
+      DATAFEST_TRUSTED_PROXIES: ${DATAFEST_TRUSTED_PROXIES:-}
+      DATAFEST_TRUST_PROXY_HEADERS: ${DATAFEST_TRUST_PROXY_HEADERS:-false}
+      DATAFEST_DEMO_MODE: ${DATAFEST_DEMO_MODE:-false}
+      DATAFEST_MAILER_PROVIDER: ${DATAFEST_MAILER_PROVIDER:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      DATAFEST_EMAIL_FROM: ${DATAFEST_EMAIL_FROM:-}
+    volumes:
+      - datafest_app_data:/data
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  datafest-sqlite:
+    profiles: ["sqlite"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${DATAFEST_SQLITE_PORT:-3001}:3000"
+    environment:
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DATAFEST_STORAGE_MODE: "sqlite"
+      DATAFEST_SQLITE_PATH: "/data/datafest.db"
+      DATAFEST_ENCRYPTION_KEYS: ${DATAFEST_ENCRYPTION_KEYS:-}
+      DATAFEST_SESSION_SECRET: ${DATAFEST_SESSION_SECRET:-}
+      DATAFEST_COOKIELESS_SALT: ${DATAFEST_COOKIELESS_SALT:-}
+      DATAFEST_FX_API_URL: ${DATAFEST_FX_API_URL:-}
+      DATAFEST_PUBLIC_URL: ${DATAFEST_PUBLIC_URL:-http://localhost:3001}
+      DATAFEST_DEFAULT_TIMEZONE: ${DATAFEST_DEFAULT_TIMEZONE:-UTC}
+      DATAFEST_DEFAULT_CURRENCY: ${DATAFEST_DEFAULT_CURRENCY:-USD}
+      DATAFEST_TRUSTED_PROXIES: ${DATAFEST_TRUSTED_PROXIES:-}
+      DATAFEST_TRUST_PROXY_HEADERS: ${DATAFEST_TRUST_PROXY_HEADERS:-false}
+      DATAFEST_DEMO_MODE: ${DATAFEST_DEMO_MODE:-false}
+      DATAFEST_MAILER_PROVIDER: ${DATAFEST_MAILER_PROVIDER:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      DATAFEST_EMAIL_FROM: ${DATAFEST_EMAIL_FROM:-}
+    volumes:
+      - datafest_sqlite_data:/data
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  datafest_pg_data:
+  datafest_app_data:
+  datafest_sqlite_data:
