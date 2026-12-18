@@ -1,0 +1,396 @@
+:global(html[data-theme="dark"]) {
+  color-scheme: dark;
+}
+:global(html[data-theme="light"]) {
+  color-scheme: light;
+}
+:global(html[data-theme="system"]) {
+  color-scheme: light dark;
+}
+:global(body):has(.adminShell) {
+  color-scheme: dark;
+  background: light-dark(#faf9f8, #1f1f1f);
+  color: light-dark(#262626, #dedddc);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}
+:global(html[data-theme="light"]) :global(body):has(.adminShell),
+:global(body):has(.adminShell[data-theme="light"]) {
+  color-scheme: light;
+}
+:global(html[data-theme="dark"]) :global(body):has(.adminShell),
+:global(body):has(.adminShell[data-theme="dark"]) {
+  color-scheme: dark;
+}
+:global(html[data-theme="system"]) :global(body):has(.adminShell),
+:global(body):has(.adminShell[data-theme="system"]) {
+  color-scheme: light dark;
+}
+
+.adminShell {
+  color-scheme: dark;
+  --df-bg: light-dark(#faf9f8, #1f1f1f);
+  --df-surface: light-dark(#ffffff, #262626);
+  --df-surface-hover: light-dark(#f5f4f3, #2c2c2c);
+  --df-ink: light-dark(#262626, #dedddc);
+  --df-muted: light-dark(#595451, #aba8a7);
+  --df-border: light-dark(rgba(38, 38, 38, 0.08), rgba(222, 221, 220, 0.1));
+  --df-coral: #e78468;
+  --df-sky: #8dcdff;
+}
+:global(html[data-theme="light"]) .adminShell,
+.adminShell[data-theme="light"] {
+  color-scheme: light;
+}
+:global(html[data-theme="dark"]) .adminShell,
+.adminShell[data-theme="dark"] {
+  color-scheme: dark;
+}
+:global(html[data-theme="system"]) .adminShell,
+.adminShell[data-theme="system"] {
+  color-scheme: light dark;
+}
+
+.page {
+  min-height: 100dvh;
+  padding: 16px max(32px, calc((100% - 1088px) / 2)) 96px;
+  background: var(--df-bg);
+  color: var(--df-ink);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.subpage {
+  min-height: 100dvh;
+  padding: 16px max(32px, calc((100% - 1152px) / 2)) 72px;
+  background: var(--df-bg);
+  color: var(--df-ink);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.adminShell :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--df-sky);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.analyticsNav {
+  height: 52px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  color: var(--df-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.analyticsNav > a {
+  color: var(--df-ink);
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.analyticsNav nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.analyticsNav nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.analyticsNav [aria-current],
+.analyticsNav a:hover,
+.analyticsNav button:hover {
+  color: light-dark(#262626, #ffffff);
+}
+
+.analyticsNav button {
+  cursor: pointer;
+}
+
+.navRight {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navSignOut {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  color: var(--df-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.14s, color 0.14s;
+}
+
+.navSignOut:hover {
+  background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+  color: var(--df-ink);
+}
+
+.themeToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--df-muted);
+  transition: background 0.14s, color 0.14s;
+}
+
+.themeToggle:hover {
+  background: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.08));
+  color: var(--df-ink);
+}
+
+.themeSun,
+.themeMoon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.themeToggle[data-theme="light"] .themeSun {
+  display: none;
+}
+
+.themeToggle[data-theme="dark"] .themeMoon {
+  display: none;
+}
+
+.themeToggle[data-theme="system"] .themeSun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .themeToggle[data-theme="system"] .themeSun {
+    display: inline-flex;
+  }
+  .themeToggle[data-theme="system"] .themeMoon {
+    display: none;
+  }
+}
+
+.dataControls {
+  display: inline-flex;
+  align-items: center;
+}
+.dataControls > div {
+  margin-left: 0;
+  gap: 10px;
+}
+.dataControls span {
+  color: var(--df-muted);
+  font-size: 12px;
+}
+.dataControls button {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--df-ink);
+  background: var(--df-surface);
+  box-shadow: 0 0 0 1px var(--df-border);
+  transition: background 0.14s, color 0.14s;
+}
+.dataControls button:hover:not(:disabled) {
+  background: var(--df-surface-hover);
+}
+
+.dataError p {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: light-dark(rgba(231, 132, 104, 0.12), rgba(231, 132, 104, 0.14));
+  box-shadow: 0 0 0 1px rgba(231, 132, 104, 0.28);
+  color: light-dark(#9a3412, #f5a38c);
+  font-size: 13px;
+}
+
+.statusBox,
+.authBox,
+.errorBox {
+  padding: 48px 0;
+  max-width: 440px;
+  color: var(--df-ink);
+}
+
+.authCenterWrap {
+  min-height: calc(100dvh - 120px);
+  display: grid;
+  place-items: center;
+}
+
+.authCard {
+  width: min(440px, 100%);
+  padding: 28px 26px;
+  border-radius: 20.8px;
+  background: var(--df-surface);
+  box-shadow:
+    0 0 0 1px var(--df-border),
+    0 12px 32px -12px rgba(0, 0, 0, 0.32);
+}
+
+.authBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--df-ink);
+}
+
+.statusBox {
+  color: var(--df-muted);
+  font-size: 14px;
+}
+.authBox h1,
+.authCard h1,
+.errorBox h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.authBox p,
+.authCard p,
+.errorBox p {
+  margin: 8px 0 0;
+  color: var(--df-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.authForm {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.authField {
+  display: grid;
+  gap: 6px;
+}
+
+.authField label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--df-muted);
+}
+
+.authInput {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: light-dark(#faf9f8, #1f1f1f);
+  box-shadow: 0 0 0 1px light-dark(rgba(38, 38, 38, 0.14), rgba(222, 221, 220, 0.16));
+  color: var(--df-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.authSubmit {
+  appearance: none;
+  margin-top: 4px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--df-coral);
+  color: #1f1f1f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.14s, transform 0.1s;
+}
+
+.authSubmit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.authSubmit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.authSubmit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.authError {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: light-dark(rgba(220, 38, 38, 0.08), rgba(248, 113, 113, 0.12));
+  box-shadow: 0 0 0 1px light-dark(rgba(220, 38, 38, 0.2), rgba(248, 113, 113, 0.24));
+  color: light-dark(#b91c1c, #fca5a5);
+  font-size: 13px;
+}
+
+.errorText {
+  color: light-dark(#9a3412, #f5a38c);
+  font-size: 14px;
+}
+.textAction {
+  margin-top: 14px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--df-surface);
+  box-shadow: 0 0 0 1px var(--df-border);
+  color: var(--df-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.textAction:hover {
+  background: var(--df-surface-hover);
+}
+
+@media (max-width: 650px) {
+  .page,
+  .subpage {
+    padding: 12px 16px 64px;
+  }
+  .analyticsNav {
+    gap: 14px;
+  }
+  .analyticsNav nav {
+    gap: 12px;
+  }
+  .navRight {
+    gap: 8px;
+  }
+  .dataControls span {
+    display: none;
+  }
+}

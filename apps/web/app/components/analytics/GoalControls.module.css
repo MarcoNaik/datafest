@@ -1,0 +1,218 @@
+.toolbar { display:flex; align-items:center; gap:4px; }
+.dialog {
+  width: 450px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 20.8px;
+  background: var(--b1, light-dark(#ffffff, #262626));
+  color: var(--bc, light-dark(#262626, #dedddc));
+  font: 13px/1.5 var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 0 0 1px light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1)),
+    light-dark(0 24px 60px rgb(15 23 42 / 16%), 0 24px 80px rgb(0 0 0 / 60%));
+}
+.dialogInner { padding: 18px 18px; }
+.dialog::backdrop { background: light-dark(rgb(15 23 42 / 36%), rgb(8 8 8 / 68%)); backdrop-filter: blur(5px); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.dialog header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.dialog h2, .dialog h3 { margin: 0; font-size: 15px; font-weight: 600; color: light-dark(#262626, #ffffff); }
+.dialog h3 { margin-top: 12px; font-size: 13px; }
+.dialog header button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--base-secondary, light-dark(#595451, #aba8a7));
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.dialog header button:hover {
+  background: var(--b2, light-dark(#fbfaf9, #212121));
+  color: var(--bc, light-dark(#262626, #dedddc));
+}
+.dialog p { margin: 4px 0 16px; color: var(--base-secondary, light-dark(#595451, #aba8a7)); font-size: 12px; }
+.visibilityList { max-height: 308px; overflow: auto; margin: 8px -4px; }
+.visibilityRow { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 8px; cursor: pointer; }
+.visibilityRow > span { min-width: 0; overflow-wrap: anywhere; }
+.visibilityRow small { color: var(--base-secondary, light-dark(#595451, #aba8a7)); }
+.visibilityRow input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: light-dark(rgba(38, 38, 38, 0.18), rgba(222, 221, 220, 0.2));
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+.visibilityRow input:checked { background: var(--p, #e78468); }
+.visibilityRow input::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.15s ease;
+}
+.visibilityRow input:checked::after { transform: translateX(16px); }
+.dialog :focus-visible { outline: 2px solid var(--s, #8dcdff); outline-offset: 3px; }
+.displayOptions { padding: 10px 0; border-top: 1px solid light-dark(rgba(38, 38, 38, 0.08), rgba(222, 221, 220, 0.1)); }
+.displayOptions summary { cursor: pointer; }
+.aliasRow { display: flex; align-items: end; gap: 5px; margin-top: 10px; }
+.aliasRow label { flex: 1; min-width: 0; font-size: 11px; overflow-wrap: anywhere; }
+.aliasRow input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid light-dark(rgba(38, 38, 38, 0.1), rgba(222, 221, 220, 0.12));
+  border-radius: 8px;
+  color: inherit;
+  background: var(--b2, light-dark(#fbfaf9, #212121));
+}
+.aliasRow button {
+  height: 30px;
+  border: 1px solid light-dark(rgba(38, 38, 38, 0.1), rgba(222, 221, 220, 0.12));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+.reset { padding: 8px 0; border: 0; color: var(--base-secondary, light-dark(#595451, #aba8a7)); background: transparent; font: inherit; cursor: pointer; }
+.reset:hover { color: var(--bc, light-dark(#262626, #dedddc)); text-decoration: underline; }
+.helpCards { display: grid; gap: 10px; margin-top: 16px; }
+.helpCards details {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--b2, light-dark(#fbfaf9, #212121));
+  box-shadow: 0 0 0 1px light-dark(rgba(38, 38, 38, 0.06), rgba(222, 221, 220, 0.08));
+}
+.helpCards summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
+.helpIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--b1, light-dark(#ffffff, #262626));
+  box-shadow: 0 0 0 1px light-dark(rgba(38, 38, 38, 0.08), rgba(222, 221, 220, 0.1));
+}
+.helpCopy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.helpCopy > span { color: var(--base-secondary, light-dark(#595451, #aba8a7)); font-size: 12px; }
+.helpCards pre {
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--b3, light-dark(#faf9f8, #1f1f1f));
+  font-size: 11px;
+}
+.helpFooter {
+  margin: 18px -18px -18px;
+  padding: 12px 18px;
+  border-top: 1px solid light-dark(rgba(38, 38, 38, 0.08), rgba(222, 221, 220, 0.1));
+}
+.helpFooter:has(+ .guide) { margin-bottom: 0; }
+.guideButton {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--p, #e78468);
+  color: #1f1f1f;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.guideButton:hover { background: #dc7659; }
+.guide { margin-top: 16px; }
+.coverage {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  max-height: 30px;
+  overflow: auto;
+  margin: 0;
+  padding: 2px 5px;
+  background: light-dark(rgba(255, 255, 255, 0.92), rgba(38, 38, 38, 0.92));
+  color: var(--base-secondary, light-dark(#595451, #aba8a7));
+  font-size: 11px;
+  line-height: 14px;
+}
+@media (max-width: 700px) {
+  .toolbar { flex-wrap: wrap; justify-content: flex-start; width: 100%; max-width: 100%; }
+  .toolbar > label { flex: 1 1 140px; min-width: 120px; max-width: 100%; }
+}
+.displayFields { min-width: 0; margin: 0; padding: 0; border: 0; }
+.goalEditor { display: grid; gap: 8px; padding: 10px 4px 16px; border-bottom: 1px solid light-dark(rgba(38, 38, 38, 0.08), rgba(222, 221, 220, 0.1)); }
+.goalEditor label { display: grid; gap: 4px; font-size: 12px; color: var(--base-secondary, light-dark(#595451, #aba8a7)); }
+.goalEditor input:not([type="checkbox"]), .goalEditor textarea, .goalEditor select {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid light-dark(rgba(38, 38, 38, 0.1), rgba(222, 221, 220, 0.12));
+  border-radius: 8px;
+  background-color: var(--b2, light-dark(#fbfaf9, #212121));
+  color: var(--bc, light-dark(#262626, #dedddc));
+  font: inherit;
+}
+.goalEditor select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a8684' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+}
+.goalEditor textarea { min-height: 76px; resize: vertical; }
+.goalEditor code { display: block; font-size: 10px; overflow-wrap: anywhere; }
+.goalEditor small { color: var(--base-secondary, light-dark(#595451, #aba8a7)); }
+.editorActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
+.editorActions button, .readback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 11px;
+  border: 1px solid light-dark(rgba(38, 38, 38, 0.1), rgba(222, 221, 220, 0.12));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.editorActions button:hover:not(:disabled), .readback:hover:not(:disabled) {
+  background: var(--b2, light-dark(#fbfaf9, #212121));
+}
+.editorActions button[type="submit"] {
+  border: 0;
+  background: var(--p, #e78468);
+  color: #1f1f1f;
+  font-weight: 600;
+}
+.editorActions button[type="submit"]:hover:not(:disabled) {
+  background: #dc7659;
+}
+.editorActions button:disabled { opacity: 0.45; }

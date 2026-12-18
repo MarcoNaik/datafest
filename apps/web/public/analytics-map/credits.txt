@@ -1,0 +1,46 @@
+Satellite imagery: NASA Blue Marble Next Generation (NASA Earth Observatory).
+Terrain and bathymetry: NOAA National Centers for Environmental Information, ETOPO1.
+Both raster images distributed by Matplotlib Basemap and resized for the dashboard.
+https://github.com/matplotlib/basemap/tree/912b90bdf9245a84db5e523fef57b491b4b958e1/data/basemap_data/src/mpl_toolkits/basemap_data
+Country names and centroids: mledoze/countries (ODbL 1.0) https://github.com/mledoze/countries
+Country geometry: https://github.com/holtzy/D3-graph-gallery/blob/master/DATA/world.geojson
+
+Visitor avatars generated using the DiceBear 9.x API, with static fictional seeds.
+Avataaars — Pablo Stanley
+https://avataaars.com/
+
+Bottts — Pablo Stanley
+https://bottts.com/
+
+Croodles - Doodle your face — vijay verma
+https://www.figma.com/community/file/966199982810283152
+https://creativecommons.org/licenses/by/4.0/
+
+Dylan! The Avatar Generator — Natalia Spivak
+https://www.figma.com/community/file/1356575240759683500
+https://creativecommons.org/licenses/by/4.0/
+
+Notionists — Zoish
+https://heyzoish.gumroad.com/l/notionists
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Open Peeps — Pablo Stanley
+https://www.openpeeps.com/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Pixel Art — DiceBear
+https://www.figma.com/community/file/1198754108850888330
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Thumbs — DiceBear
+https://www.dicebear.com
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Coastal morning and Evening light are original synthesized ambient loops.
+Regional boundaries and city labels: Natural Earth (public domain), 1:50m administrative divisions and 1:110m populated places. https://www.naturalearthdata.com/
+Locality centres and first-level administrative names from GeoNames cities500 and admin1CodesASCII, downloaded December 2026. Place names have been normalized and coordinates rounded to hundredths of a degree. Locality centres represent public places.
+https://www.geonames.org/
+https://download.geonames.org/export/dump/
+https://creativecommons.org/licenses/by/4.0/
+Street tiles: OpenStreetMap contributors (ODbL). https://www.openstreetmap.org/copyright
+Typography: DM Sans (SIL Open Font License 1.1).

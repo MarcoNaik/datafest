@@ -1,0 +1,96 @@
+.coverage {
+  display: block;
+  margin: 6px 8px 4px;
+  color: light-dark(#595451, #aba8a7);
+  font-size: 12px;
+}
+.grid {
+  position: relative;
+}
+.grid [role="group"] {
+  position: relative;
+}
+.header {
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tabs {
+  flex: 0 1 auto;
+  width: fit-content;
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  flex: none;
+  white-space: nowrap;
+}
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.actions button {
+  min-width: 28px;
+  justify-content: center;
+}
+.priorPill {
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: light-dark(rgba(38, 38, 38, 0.05), rgba(255, 255, 255, 0.06));
+  color: light-dark(#595451, #aba8a7);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .tabs {
+    order: 1;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+    overflow: visible;
+  }
+  .actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .actions button {
+    min-width: 28px;
+    width: 28px;
+    padding: 0;
+  }
+  .actions button:first-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .grid [role="group"] {
+    height: 235px;
+  }
+}

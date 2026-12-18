@@ -1,0 +1,38 @@
+{
+  "name": "@datafest/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js dashboard and API host for DataFest standalone analytics.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "apps/web"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@datafest/adapter-sql": "workspace:*",
+    "@datafest/core": "workspace:*",
+    "@datafest/engine": "workspace:*",
+    "@datafest/mcp": "workspace:*",
+    "@datafest/sdk": "workspace:*",
+    "maplibre-gl": "6.15.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright-core": "1.58.2",
+    "typescript": "^5.9.3"
+  }
+}
