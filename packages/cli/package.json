@@ -1,0 +1,30 @@
+{
+  "name": "@datafest/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Command-line interface for initializing, running, seeding, importing, and verifying DataFest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "datafest": "./src/bin.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  },
+  "dependencies": {
+    "@datafest/adapter-sql": "workspace:*",
+    "@datafest/core": "workspace:*",
+    "@datafest/engine": "workspace:*",
+    "@datafest/mcp": "workspace:*",
+    "@datafest/sdk": "workspace:*"
+  }
+}

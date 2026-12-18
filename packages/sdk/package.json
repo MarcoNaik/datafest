@@ -1,0 +1,53 @@
+{
+  "name": "@datafest/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser, React, Next.js, React Native, server, AI crawler, and SSRF SDKs for DataFest.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarcoNaik/datafest.git",
+    "directory": "packages/sdk"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./react": "./src/react.tsx",
+    "./next": "./src/next.tsx",
+    "./react-native": "./src/react-native.tsx",
+    "./server": "./src/server.ts",
+    "./crawler": "./src/crawler.ts",
+    "./assets": "./src/assets.ts",
+    "./ssrf": "./src/ssrf.ts"
+  },
+  "scripts": {
+    "build:assets": "bun scripts/build-assets.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --max-concurrency=1"
+  },
+  "dependencies": {
+    "@datafest/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-native": ">=0.73.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "next": "16.2.9",
+    "react": "19.2.4"
+  }
+}
