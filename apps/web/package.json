@@ -24,7 +24,7 @@
     "@datafest/sdk": "workspace:*",
     "maplibre-gl": "6.15.0",
     "next": "16.2.9",
-    "react": "19.2.4",
+    "react": "19.3.1",
     "react-dom": "19.2.4",
     "recharts": "^3.10.1"
   },
