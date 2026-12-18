@@ -999,27 +999,27 @@ export function LiveMap({
         <svg aria-hidden="true" width={14} height={14} viewBox="0 0 14 14">
           <rect
             x="0.5"
-            y="4.5"
+            y="7.5"
             width="3.2"
-            height="9"
-            rx="1.2"
-            fill="#f0c3b3"
-          />
-          <rect
-            x="5.4"
-            y="1"
-            width="3.2"
-            height="12.5"
-            rx="1.2"
+            height="6"
+            rx="1.6"
             fill="#e78468"
           />
           <rect
-            x="10.3"
-            y="6.2"
+            x="5.4"
+            y="4.2"
             width="3.2"
-            height="7.3"
-            rx="1.2"
+            height="9.3"
+            rx="1.6"
             fill="#f0c3b3"
+          />
+          <rect
+            x="10.3"
+            y="1"
+            width="3.2"
+            height="12.5"
+            rx="1.6"
+            fill="#e78468"
           />
         </svg>
         Powered by DataFest
