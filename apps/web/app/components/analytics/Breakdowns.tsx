@@ -336,16 +336,16 @@ function Donut({
     const end = angle - 0.8;
     const d =
       portion > 0.999
-        ? "M260,43a108,108 0 1,1-.01,0M260,94a57,57 0 1,0 .01,0"
-        : `M${point(start, 108)}A108,108 0 ${portion > 0.5 ? 1 : 0},1 ${point(end, 108)}L${point(end, 57)}A57,57 0 ${portion > 0.5 ? 1 : 0},0 ${point(start, 57)}Z`;
+        ? "M260,57a94,94 0 1,1-.01,0M260,101a50,50 0 1,0 .01,0"
+        : `M${point(start, 94)}A94,94 0 ${portion > 0.5 ? 1 : 0},1 ${point(end, 94)}L${point(end, 50)}A50,50 0 ${portion > 0.5 ? 1 : 0},0 ${point(start, 50)}Z`;
     return {
       ...row,
       index,
       d,
       right,
-      x: 260 + Math.cos(mid) * 113,
-      y: 151 + Math.sin(mid) * 113,
-      labelY: 151 + Math.sin(mid) * 130,
+      x: 260 + Math.cos(mid) * 99,
+      y: 151 + Math.sin(mid) * 99,
+      labelY: 151 + Math.sin(mid) * 118,
     };
   });
   for (const side of [true, false]) {
@@ -374,10 +374,10 @@ function Donut({
         <circle
           cx="260"
           cy="151"
-          r="83"
+          r="72"
           fill="none"
           stroke="var(--donut-track)"
-          strokeWidth="51"
+          strokeWidth="44"
         />
         {arcs.map((arc) => (
           <g key={arc.value}>
@@ -407,13 +407,13 @@ function Donut({
               }}
             />
             <path
-              d={`M${arc.x},${arc.y} L${arc.right ? 388 : 132},${arc.labelY} H${arc.right ? 407 : 113}`}
+              d={`M${arc.x},${arc.y} L${arc.right ? 366 : 154},${arc.labelY} H${arc.right ? 384 : 136}`}
               stroke="var(--donut-leader)"
               strokeWidth=".9"
               fill="none"
             />
             <text
-              x={arc.right ? 414 : 106}
+              x={arc.right ? 390 : 130}
               y={arc.labelY - 3}
               textAnchor={arc.right ? "start" : "end"}
               fill="var(--donut-label)"
@@ -424,7 +424,7 @@ function Donut({
                 : arc.value}
             </text>
             <text
-              x={arc.right ? 414 : 106}
+              x={arc.right ? 390 : 130}
               y={arc.labelY + 12}
               textAnchor={arc.right ? "start" : "end"}
               fill="var(--donut-sub)"

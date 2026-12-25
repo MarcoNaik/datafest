@@ -240,6 +240,29 @@ export const dashboardClient = createConvexDashboardClient({
 
 `ConvexDashboardClient` drives real-time `watchQuery` subscriptions for live visitor counts, maps, notes, and alerts, and routes `saveAlert` through `nodeFunctions.saveAlert` for SSRF DNS verification.
 
+## Embeddable React Dashboard (`@datafest/ui`)
+
+Host Next.js or React apps can mount the full DataFest UI directly from `@datafest/ui` without duplicating `apps/web`:
+
+```tsx
+"use client";
+
+import { DataFestAnalytics } from "@datafest/ui";
+
+export function AdminAnalytics() {
+  return (
+    <DataFestAnalytics
+      brandName="MyApp"
+      brandShortMark="MA"
+      domain="myapp.com"
+      currency="USD"
+      fetchReport={fetchAnalyticsReport}
+      fetchJourney={fetchVisitorJourney}
+    />
+  );
+}
+```
+
 ## `AccountsAddon` and `Person360Drawer` Integration
 
 When you wire `userBridge` into `createDataFestHandler`, the dashboard enables `AccountsAddon` and `Person360Drawer` (`apps/web/app/components/analytics/AccountsAddon.tsx` and `Person360Drawer.tsx`):

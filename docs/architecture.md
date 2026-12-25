@@ -1,6 +1,6 @@
 # Architecture
 
-DataFest splits analytics processing, storage adapters, tracking SDKs, MCP tooling, and the dashboard UI across eight packages and one Next.js app. You run the full platform standalone with SQLite, LibSQL, or PostgreSQL, or mount the engine and schemas inside an existing Drizzle PostgreSQL or Convex app.
+DataFest splits analytics processing, storage adapters, tracking SDKs, MCP tooling, an embeddable React UI library, and the standalone dashboard app across nine packages and one Next.js app. You run the full platform standalone with SQLite, LibSQL, or PostgreSQL, or mount the engine, schemas, and `@datafest/ui` directly inside an existing Drizzle PostgreSQL or Convex app.
 
 ## Package Dependency Graph
 
@@ -46,6 +46,7 @@ flowchart TD
 | `@datafest/adapter-convex` | Convex schema tables (`defineDataFestTables`), query/mutation/action factories, V8 HTTP handlers, Node SSRF/email actions, `createConvexUserBridge`, and `ConvexDashboardClient`. |
 | `@datafest/mcp` | Model Context Protocol server exposing 69 `datafest_*` tools over HTTP (`/api/mcp`) and stdio (`datafest-mcp`). |
 | `@datafest/cli` | `datafest` CLI for initialization, local server runtime, synthetic seeding, project setup, historical imports, live verification, token minting, queries, and exports. |
+| `@datafest/ui` | Reusable, embeddable React dashboard library (`DataFestAnalytics`, `DataFastChart`, `DataFastBreakdowns`, `DataFastConversions`, `DataFastCrawlers`) for host Next.js/React apps. |
 | `@datafest/web` | Next.js 16 App Router dashboard UI, onboarding flow, public shared dashboards, and embedded `AccountsAddon` plus `Person360Drawer` views. |
 
 ## V8-Pure `@datafest/engine`
