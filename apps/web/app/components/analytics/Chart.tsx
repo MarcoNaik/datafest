@@ -52,6 +52,8 @@ type SeriesRow = {
   priorLine?: number | null;
   priorVisitors?: number;
   priorRevenue?: number;
+  solidLine?: number | null;
+  partialLine?: number | null;
 };
 
 type Props = {
@@ -200,6 +202,10 @@ export function Chart({
   const rows: SeriesRow[] = useMemo(() => {
     if (!report?.series) return [];
     const priorSeries = report.comparison?.series ?? [];
+    let lastActiveIdx = -1;
+    for (let i = 0; i < report.series.length; i += 1) {
+      if (report.series[i]!.startAt <= asOf) lastActiveIdx = i;
+    }
     return report.series.map((pt, idx) => {
       const priorPt = priorSeries[idx];
       const revMinor = revenueMinorFor(pt, revMetric);
@@ -232,6 +238,22 @@ export function Chart({
         priorVisitors: priorPt?.visitors,
         priorRevenue: priorRevMajor,
       };
+      const isFuture = idx > lastActiveIdx;
+      const isPartial =
+        lastActiveIdx > 0 &&
+        idx === lastActiveIdx &&
+        pt.startAt <= asOf &&
+        asOf < pt.endAtExclusive;
+      const lineValue = Number(base[lineKey] ?? 0);
+      base.solidLine = isFuture || isPartial ? null : lineValue;
+      base.partialLine =
+        lastActiveIdx > 0 &&
+        report.series[lastActiveIdx]!.startAt <= asOf &&
+        asOf < report.series[lastActiveIdx]!.endAtExclusive &&
+        idx >= lastActiveIdx - 1 &&
+        !isFuture
+          ? lineValue
+          : null;
       if (priorPt) {
         const priorVal =
           lineKey === "revenue"
@@ -257,7 +279,7 @@ export function Chart({
       }
       return base;
     });
-  }, [report, revMetric, currency, goalSeriesByAt, lineKey]);
+  }, [report, revMetric, currency, goalSeriesByAt, lineKey, asOf]);
 
   const noteMarkersBySlot = useMemo(() => {
     const map = new Map<number, NoteMarker[]>();
@@ -385,33 +407,13 @@ export function Chart({
         <button
           type="button"
           className={s.metric}
-          data-metric="rpv"
-          aria-pressed={isSelected("rpv")}
-          onClick={() => handleTileClick("rpv")}
-        >
-          <span>Revenue / visitor</span>
-          <strong>
-            {summary ? formatMetric(currentRpvMajor, "rpv", currency) : "—"}
-          </strong>
-          {compare !== "none" && summary && priorRpvMajor !== null ? (
-            <MetricComparison
-              current={currentRpvMajor}
-              previous={priorRpvMajor}
-              formatPrevious={(v) => formatMetric(v, "rpv", currency)}
-            />
-          ) : null}
-        </button>
-
-        <button
-          type="button"
-          className={s.metric}
           data-metric="conversion"
           aria-pressed={isSelected("conversion")}
           onClick={() => handleTileClick("conversion")}
         >
           <span>Conversion rate</span>
           <strong>
-            {summary
+            {summary && (summary.conversionRatePercent ?? 0) > 0
               ? formatMetric(summary.conversionRatePercent ?? 0, "conversion", currency)
               : "—"}
           </strong>
@@ -420,6 +422,26 @@ export function Chart({
               current={summary.conversionRatePercent ?? 0}
               previous={comparisonSummary.conversionRatePercent ?? 0}
               formatPrevious={(v) => formatMetric(v, "conversion", currency)}
+            />
+          ) : null}
+        </button>
+
+        <button
+          type="button"
+          className={s.metric}
+          data-metric="rpv"
+          aria-pressed={isSelected("rpv")}
+          onClick={() => handleTileClick("rpv")}
+        >
+          <span>Revenue/visitor</span>
+          <strong>
+            {summary && currentRpvMajor > 0 ? formatMetric(currentRpvMajor, "rpv", currency) : "—"}
+          </strong>
+          {compare !== "none" && summary && priorRpvMajor !== null ? (
+            <MetricComparison
+              current={currentRpvMajor}
+              previous={priorRpvMajor}
+              formatPrevious={(v) => formatMetric(v, "rpv", currency)}
             />
           ) : null}
         </button>
@@ -452,9 +474,9 @@ export function Chart({
           aria-pressed={isSelected("duration")}
           onClick={() => handleTileClick("duration")}
         >
-          <span>Session duration</span>
+          <span>Session time</span>
           <strong>
-            {summary
+            {summary && (summary.avgSessionDurationMs ?? 0) > 0
               ? formatMetric(summary.avgSessionDurationMs ?? 0, "duration", currency)
               : "—"}
           </strong>
@@ -494,10 +516,10 @@ export function Chart({
           title="Open Live Traffic Map"
         >
           <span>
-            Visitors now
+            Online
             <i className={s.dot} aria-hidden="true" />
           </span>
-          <strong>{compact(onlineCount)}</strong>
+          <strong>{onlineCount > 0 ? compact(onlineCount) : "—"}</strong>
         </button>
 
         {primaryGoal ? (
@@ -741,21 +763,43 @@ export function Chart({
               ) : null}
 
               {showLine ? (
-                <Line
-                  yAxisId="primary"
-                  type="monotone"
-                  dataKey={lineKey}
-                  stroke={primaryColor}
-                  strokeWidth={2.5}
-                  dot={rows.length === 1 ? { r: 4, fill: primaryColor } : false}
-                  activeDot={{
-                    r: 4,
-                    fill: primaryColor,
-                    stroke: "var(--dot-ring)",
-                    strokeWidth: 2,
-                  }}
-                  isAnimationActive={false}
-                />
+                <>
+                  <Line
+                    yAxisId="primary"
+                    type="monotone"
+                    dataKey="solidLine"
+                    stroke={primaryColor}
+                    strokeWidth={2.5}
+                    dot={rows.length === 1 ? { r: 4, fill: primaryColor } : false}
+                    activeDot={{
+                      r: 4,
+                      fill: primaryColor,
+                      stroke: "var(--dot-ring)",
+                      strokeWidth: 2,
+                    }}
+                    connectNulls={false}
+                    isAnimationActive={false}
+                  />
+                  {rows.some((r) => r.partialLine != null) ? (
+                    <Line
+                      yAxisId="primary"
+                      type="monotone"
+                      dataKey="partialLine"
+                      stroke={primaryColor}
+                      strokeWidth={2.5}
+                      strokeDasharray="6 6"
+                      dot={false}
+                      activeDot={{
+                        r: 4,
+                        fill: primaryColor,
+                        stroke: "var(--dot-ring)",
+                        strokeWidth: 2,
+                      }}
+                      connectNulls={false}
+                      isAnimationActive={false}
+                    />
+                  ) : null}
+                </>
               ) : null}
 
               <ChartDrillTarget
